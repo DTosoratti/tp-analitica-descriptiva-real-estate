@@ -1,9 +1,8 @@
-# Real Estate Analytics 🏠
+# Real Estate Analytics
  
 ## Inteligencia de mercado inmobiliario en CABA — Analítica Descriptiva (ITBA)
  
-Trabajo Práctico Integrador de la materia **Analítica Descriptiva** de la
-Licenciatura en Analítica Empresarial y Social del ITBA.
+Trabajo Práctico Integrador **Analítica Descriptiva**
  
 ### Integrantes
  
@@ -13,7 +12,7 @@ Licenciatura en Analítica Empresarial y Social del ITBA.
 - Tomás Agustín Picciolo
 ### Guía de lectura
  
-| Descripcion | ir a |
+| Descripción | ir a |
 | --- | --- |
 | Qué se hizo y para quién | [Descripción](#descripción-del-proyecto), [Interlocutor](#interlocutor) |
 | KPIs, hipótesis y su estado | [KPIs](#kpis), [Hipótesis](#hipótesis), [Estado de las hipótesis](#estado-de-las-hipótesis) |
@@ -24,6 +23,7 @@ Licenciatura en Analítica Empresarial y Social del ITBA.
 | Recomendaciones y dashboard | [Recomendaciones](#recomendaciones-para-el-fondo), [Dashboard](#dashboard) |
 | Cómo reproducir el análisis | [Reproducción](#reproducción), [Estructura del repositorio](#estructura-del-repositorio) |
 | Limitaciones y próximos pasos | [Limitaciones](#limitaciones), [Próximos pasos](#próximos-pasos) |
+| Seguimiento de la devolución anterior | [Seguimiento de las observaciones](#seguimiento-de-las-observaciones-de-la-devolución-anterior) |
  
  
 ## Descripción del proyecto
@@ -93,7 +93,10 @@ Resultado (notebook 03, sección 11): el benchmark tiene un error porcentual
 mediano (MdAPE) de 14,7 % y un MAPE de 19,5 %; el PER, de 14,0 % y 17,6 %. El
 MAPE supera el criterio inicial (15 %) porque lo influyen propiedades muy
 alejadas de sus comparables; el error típico se ubica cerca del 15 %. El umbral
-de gap del 25 % supera ambas medidas de error.
+de gap del 25 % supera ambas medidas de error. Los MAPE del benchmark que aparecen en otras secciones
+(19,6 % y 19,7 %) corresponden a otras particiones de validación (validación cruzada de cinco
+pliegues en el notebook 11 y holdout repetido en el notebook 10), por lo que difieren levemente
+del 19,5 % de este notebook.
  
 **Regla de decisión.** Se recomienda comprar una propiedad si y solo si se
 cumplen a la vez: margen potencial (ROI base) ≥ umbral de margen; gap de
@@ -235,7 +238,7 @@ avisos no menciona la condición), sesgo de declaración y menciones parciales
 Resultado: 63,5 % sin clasificar, 21,6 % buen estado, 10,3 % reciclada o
 refaccionada y 4,6 % necesita obra (439 avisos).
  
-**Criterio de revisión manual.** Los cuatro integrantes comparan la
+**Criterio de revisión manual.** Cada evaluador compara la
 clasificación automática con la lectura del título y la descripción:
 `Necesita_obra` si el aviso ofrece la unidad para reciclar, refaccionar o hacer
 flipping de forma explícita; `Buen_o_reciclada` si dice que está en buen estado
@@ -314,15 +317,17 @@ significado de cada variable, en `data/diccionario_datos.md`.
  
 Una fuente es **indispensable** si sin ella no puede calcularse algún paso de
 la regla de decisión; las **complementarias** explican diferencias de precio
-dentro de un mismo estrato.
+dentro de un mismo estrato. En esta versión están integradas las tres primeras fuentes de la tabla
+(barrios, índice de la construcción y tipo de cambio); las estadísticas de escrituras y las fuentes
+de servicios del barrio no se incorporaron y quedan como próximos pasos.
  
 | Fuente | Nivel y unión | Variable y aporte | Limitaciones |
 | --- | --- | --- | --- |
 | [BA Data — Barrios](https://data.buenosaires.gob.ar/dataset/barrios) (**integrada**; CC-BY-2.5-AR) | Polígonos; unión espacial punto en polígono con latitud y longitud | `Barrio_Oficial` y `Comuna`: estratos del benchmark y del PER | 4 avisos con coordenadas fuera de CABA (uno excluido, tres asignados por etiqueta y marcados) |
 | [INDEC — Índice del Costo de la Construcción](https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-33) | Serie mensual; unión por fecha | Factor de actualización del costo de obra | Es un índice, no un costo por m²; está en pesos |
 | Tipo de cambio (**integrado**: dólar MEP, DolarHub, 02/11/2026) | Valor a la fecha de análisis | Expensas en USD: tenencia, inversión y margen | ±20 % casi no cambia el resultado (solo afecta a las expensas) |
-| Estadísticas de escrituras (por ejemplo, Colegio de Escribanos de CABA) | Agregado mensual por zona o ciudad | Brecha entre precio publicado y de cierre | Disponibilidad y desagregación por confirmar |
-| [BA Data — Subte](https://data.buenosaires.gob.ar/dataset/subte-estaciones), [ferrocarril](https://data.buenosaires.gob.ar/dataset/estaciones-ferrocarril), [espacios verdes](https://data.buenosaires.gob.ar/dataset/espacios-verdes), [establecimientos educativos](https://data.buenosaires.gob.ar/dataset/establecimientos-educativos) y [hospitales](https://data.buenosaires.gob.ar/dataset/hospitales) (complementarias) | Puntos o polígonos; distancia de cada aviso al elemento más cercano | Distancia al subte, al tren, a plazas o parques, a escuelas y a hospitales: pregunta diagnóstica 1 | Son fotos vigentes a la fecha de descarga; no informan frecuencia, calidad ni tamaño (hospitales: solo públicos de la Ciudad) |
+| Estadísticas de escrituras (por ejemplo, Colegio de Escribanos de CABA) (**no incorporada**) | Agregado mensual por zona o ciudad | Brecha entre precio publicado y de cierre | Disponibilidad y desagregación por confirmar |
+| [BA Data — Subte](https://data.buenosaires.gob.ar/dataset/subte-estaciones), [ferrocarril](https://data.buenosaires.gob.ar/dataset/estaciones-ferrocarril), [espacios verdes](https://data.buenosaires.gob.ar/dataset/espacios-verdes), [establecimientos educativos](https://data.buenosaires.gob.ar/dataset/establecimientos-educativos) y [hospitales](https://data.buenosaires.gob.ar/dataset/hospitales) (complementarias; **no incorporadas**) | Puntos o polígonos; distancia de cada aviso al elemento más cercano | Distancia al subte, al tren, a plazas o parques, a escuelas y a hospitales: no se incorporaron; quedan como mejora del modelo de precio | Son fotos vigentes a la fecha de descarga; no informan frecuencia, calidad ni tamaño (hospitales: solo públicos de la Ciudad) |
  
  
 ## Estructura del repositorio
@@ -340,7 +345,7 @@ dentro de un mismo estrato.
 │   │   ├── flipping_modelo_economico.csv        # costos, ROI y decisión de las 428 unidades a reciclar (notebook 07)
 │   │   ├── flipping_ranking_priorizado.csv      # las 428 ordenadas por descuento requerido (notebook 07)
 │   │   └── ranking_visitas.csv                  # 237 candidatas de mayor confianza, revisadas (notebook 09)
-│   ├── external/                                # fuentes externas (se descargan al ejecutar el notebook 03)
+│   ├── external/                                # límites de barrios de BA Data (se descargan al ejecutar el notebook 03)
 │   ├── validation/                              # doble lectura manual del estado (notebook 06) y revisión de la lista de visitas (notebook 09)
 │   ├── supuestos_flipping.csv                   # supuestos de costos por componente y escenario, con fuente
 │   ├── excepciones_manuales.csv                 # correcciones puntuales documentadas
@@ -348,7 +353,7 @@ dentro de un mismo estrato.
 ├── notebooks/                                   # 01 a 11, ver Reproducción
 ├── src/
 │   ├── config.py                                # parámetros, rutas y supuestos centralizados
-│   ├── datos.py, scraper_remax.py, scrapers_alternativos.py  # descarga de la raw y extractores
+│   ├── datos.py, scraper_remax.py, scrapers_alternativos.py  # descarga de la raw y extractores (scrapers_alternativos.py conserva las pruebas con Cabaprop y Zonaprop, descartadas, y no forma parte del flujo)
 │   ├── limpieza.py, patrones.py, diagnostico.py # limpieza, expresiones regulares y validaciones
 │   ├── benchmark.py, eda.py                     # benchmark jerárquico, PER y estadísticos
 │   ├── modelos.py                               # regresión hedónica, diagnóstico (VIF, residuos) y benchmark ajustado
@@ -407,11 +412,13 @@ el fondo, en [`reports/hallazgos_negocio.md`](reports/hallazgos_negocio.md).
   USD/m² va de USD 917 en Villa Lugano a USD 5.110 en Puerto Madero. La
   antigüedad es la variable física más asociada con el precio por m²
   (Spearman ρ = −0,48).
-- **El descuento por necesitar obra es real y homogéneo.** Las unidades que
+- **El descuento por necesitar obra es consistente y homogéneo.** Las unidades que
   necesitan obra se publican, en la mediana, 17,4 % por debajo de su benchmark,
   y las que están en buen estado o recicladas, en el benchmark (−0,04 %). La
   diferencia entre ambos grupos, que es la que se prueba en H1, es de 17,5
-  puntos porcentuales (Mann-Whitney, p < 0,001). El descuento no difiere
+  puntos porcentuales (Mann-Whitney, p < 0,001). Los 17,5 puntos son la diferencia de medianas de la
+  prueba (435 avisos que necesitan obra contra 3.010 en buen estado o reciclados, ambos con
+  benchmark), por eso no coincide exactamente con la resta de las dos medianas de cada grupo. El descuento no difiere
   significativamente entre comunas (Kruskal-Wallis, p = 0,26).
 - **La categoría del edificio explica diferencias que el benchmark no captura.**
   Los avisos con gimnasio, pileta, SUM o seguridad se publican entre 15 y 27
@@ -437,7 +444,7 @@ el fondo, en [`reports/hallazgos_negocio.md`](reports/hallazgos_negocio.md).
  
 | Hipótesis | Resultado (notebook 08) |
 | --- | --- |
-| **H1.** Descuento por condición | **Se sostiene.** El precio relativo al benchmark de las unidades que necesitan obra está 17,5 puntos por debajo del de las unidades en buen estado o recicladas (−17,4 % contra −0,04 % en la mediana; IC 95 % bootstrap de la diferencia: −19,9 a −15,3; Mann-Whitney, p < 0,001; probabilidad de superioridad 0,75). Se mantiene sin señales contradictorias (−16,4) y en los estratos más finos (−17,3), y no difiere entre comunas (Kruskal-Wallis, p = 0,26). El modelo hedónico lo confirma (−14 % frente a buen estado) |
+| **H1.** Descuento por condición | **Se sostiene.** El precio relativo al benchmark de las unidades que necesitan obra está 17,5 puntos por debajo del de las unidades en buen estado o recicladas (−17,4 % contra −0,04 % en la mediana; IC 95 % bootstrap de la diferencia: −19,9 a −15,3; Mann-Whitney, p < 0,001; probabilidad de superioridad 0,75). Se mantiene sin señales contradictorias (−16,4) y en los estratos más finos (−17,3), y no difiere entre comunas (Kruskal-Wallis, p = 0,26). El modelo hedónico es consistente con este resultado (−14 % frente a buen estado). Los −17,4 % y −0,04 % son las medianas de cada grupo; los 17,5 puntos son la diferencia de medianas de la prueba (435 contra 3.010 avisos con benchmark), por eso no es exactamente su resta |
 | **H2.** Dispersión condicional | **No se sostiene: la relación es mecánica.** En 289 estratos, la proporción de avisos 25 % o más por debajo de la mediana es la que predice la dispersión de cada estrato (9,6 % observada contra 9,6 % esperada bajo un nulo que preserva la dispersión). La correlación entre dispersión y cola (Spearman 0,55) no supera la que produce el nulo (0,66 a 0,78 en 500 simulaciones) y el exceso de cola no crece con la dispersión (ρ = −0,27). La dispersión describe dónde está la cola y dónde el benchmark es menos confiable, pero no indica oportunidades |
 | **H3.** Oportunidades de flipping | **No se sostiene (reformulada).** Con los supuestos con fuente, 0 de las 428 unidades que necesitan obra son rentables en el escenario conservador y 2 en el base. Es un resultado determinístico del modelo y sus supuestos sobre todas las unidades, no una muestra, por lo que no se informa un intervalo de confianza: la incertidumbre está en los supuestos y se mide con la sensibilidad (notebook 07). El descuento de entrada cubre la transacción y la tenencia, pero no la obra |
  
@@ -581,6 +588,8 @@ de la brecha (notebook 09, sección 4).
 
 ## Dashboard
  
+**Versión publicada:** https://dtosoratti.github.io/tp-analitica-descriptiva-real-estate/dashboard/
+
 El tablero es un único archivo HTML autocontenido, **`dashboard/index.html`**, que
 se abre con doble clic en cualquier navegador, sin instalar nada ni conectarse a
 internet. Se regenera, después de volver a correr los notebooks 07 y 11, con
@@ -608,11 +617,26 @@ rentables en el escenario conservador), y `tests/test_dashboard.py` lo
 verifica. Capturas en `reports/dashboard/`.
  
  
+## Seguimiento de las observaciones de la devolución anterior
+
+| Observación | Estado | Qué cambiaron | Dónde se verifica |
+| --- | --- | --- | --- |
+| H2 casi una tautología | Resuelta | Se reformuló: se contrasta contra un nulo que preserva la dispersión de cada estrato, y el resultado pasa a "no se sostiene: relación mecánica". | [Estado de las hipótesis](#estado-de-las-hipótesis); notebook 08 |
+| Moderar "no sesgado", "independientes" y el intervalo de Wilson de 0 de 428 | Resuelta | Los dos benchmarks se presentan como consistencia interna, no como confirmación independiente. Se aclara que el PER podría estar sesgado y que haría falta contrastarlo con precios de cierre. Para H3 no se informa intervalo, porque es un resultado determinístico del modelo y sus supuestos. | [Estado de las hipótesis](#estado-de-las-hipótesis) (H3); [Modelo explicativo y benchmark ajustado](#modelo-explicativo-y-benchmark-ajustado); notebook 11 |
+| Regla de oferta del código distinta de la declarada | Resuelta | El precio máximo de oferta es el menor de tres techos (ROI base, ROI conservador ≥ 0 y brecha ≥ 25 %). Se recalcula el modelo a ese precio y los tests verifican que ninguna unidad recomendada tenga ROI conservador negativo. El aviso 550445 pasó de un techo de USD 95.411 a USD 80.542. | `src/flipping.py` (`precio_max_oferta`, `verificar_oferta`, `aplicar_regla`); `tests/test_flipping.py`; notebook 07; sección de flipping del dashboard |
+| Revisar a mano la lista de visitas (anticipo, nuda propiedad, cochera, ubicación) | Resuelta | Control automático sobre las 249 candidatas y lectura manual de los primeros 42 puestos. Se excluyeron 12 avisos, entre ellos el anticipo del 50 %, dos nudas propiedades, una cochera y el aviso de Balvanera ubicado en Núñez. Quedan 237 candidatas y 29 marcadas "Verificar". La lectura manual no cubre más allá del puesto 42. | [Revisión de la lista de visitas](#revisión-de-la-lista-de-visitas); `src/revision_avisos.py`; `data/validation/revision_lista_visitas.csv`; notebook 09 |
+| Discutir RE/MAX como fuente para buscar errores de precio | Resuelta | Se agregó una sección que explica por qué casi nada cierra: los agentes tasan antes de publicar. El resultado negativo se presenta como información sobre la fuente, y el próximo paso es probar con avisos de particulares. | [Por qué casi nada cierra](#por-qué-casi-nada-cierra-la-fuente-de-los-datos); notebook 09, sección 4 |
+| VIF sin cálculo y falta de diagnóstico de residuos | Resuelta | Se calcula el VIF por término y se agrega diagnóstico de residuos (normalidad, heterocedasticidad e influencia), con errores robustos HC3. | `src/modelos.py` (`vif_por_termino`, `diagnostico_residuos`); notebook 10 |
+| Dashboard: mostrar el estado de publicación y aplicar la definición de "barata" que se muestra | Resuelta | Se agregaron el filtro y la columna de estado de publicación, la tabla muestra el resultado de la revisión y el encabezado muestra la definición que aplican los datos. Los links corresponden a la fecha de extracción: un aviso dado de baja redirige a la página principal de RE/MAX. | [Dashboard](#dashboard); `dashboard/index.html`; `tests/test_dashboard.py` |
+| Notebook 08 con clonado y rutas de Colab; archivos de entregas anteriores en `reports/`; repositorio como un solo proyecto | Resuelta | El notebook 08 corre sobre la copia local, sin clonar. Se eliminó el informe anterior de `reports/` y no quedan rutas personales ni menciones a entregas previas. | notebook 08; `reports/`; [Reproducción](#reproducción) |
+| Aclarar la diferencia entre 17,4 % y 17,5 puntos en H1 | Resuelta | Los −17,4 % y −0,04 % son las medianas de cada grupo; los 17,5 puntos son la diferencia de medianas de la prueba (435 avisos con obra contra 3.010 en buen estado o reciclados, ambos con benchmark), por eso no coincide exactamente con la resta. | [Principales hallazgos](#principales-hallazgos-del-análisis-exploratorio); [Estado de las hipótesis](#estado-de-las-hipótesis); notebook 08 |
+
+
 ## Limitaciones
  
 - **Una sola fuente y una única captura.** Los avisos provienen de RE/MAX y son una foto a la fecha de corte: no representan a todo el mercado y no se observa la permanencia ni la evolución del precio.
 - **Precio de publicación.** Se analizan precios pedidos, no de cierre; la brecha entre ambos no está medida.
-- **Estado inferido del texto.** El 63,5 % de los avisos no informa el estado. El clasificador se validó con doble lectura (accuracy de 78 %, kappa de 0,70), con los 78 avisos contradictorios y con una muestra aleatoria de `Reciclada_refaccionada` (94 %), siempre sobre el texto y no sobre el estado físico real.
+- **Estado inferido del texto.** El 63,5 % de los avisos no informa el estado. El clasificador se contrastó con doble lectura (accuracy de 78 %, kappa de 0,70), con los 78 avisos contradictorios y con una muestra aleatoria de `Reciclada_refaccionada` (94 %), siempre sobre el texto y no sobre el estado físico real.
 - **Costos de obra.** Son supuestos con fuente secundaria, no cotizaciones propias, y el nivel de obra se infiere del texto; es el supuesto que más mueve el resultado del flipping.
 - **Valor post-obra.** El PER usa comparables en buen estado o reciclados; una unidad recién reciclada de forma integral puede valer más (lo aproxima el escenario optimista). No se modelan impuestos ni financiamiento.
 - **Umbral de gap.** El 25 % surge de un análisis de sensibilidad, no de una validación externa.
@@ -630,6 +654,7 @@ usarlo de forma recurrente harían falta:
 | Capturas sucesivas | Ejecutar el extractor de forma periódica, con fecha de extracción, para medir permanencia y actualizar el estado de publicación; guardar el HTML de cada aviso para que el tablero no dependa de links que se dan de baja |
 | Costos de obra | Reemplazar los supuestos con fuente secundaria por cotizaciones propias por nivel de obra, actualizadas con el ICC |
 | Ubicación | Corregir en la limpieza las coordenadas de los 11 avisos cuyo barrio declarado es incompatible con su ubicación y recalcular los benchmarks |
+| Variables de ubicación | Incorporar la distancia al subte, al tren, a espacios verdes, a escuelas y a hospitales (datos de BA Data) como variables del modelo de precio |
 | Revisión de la lista | Extender la lectura manual más allá de los primeros 42 puestos y confirmar los 29 avisos marcados para verificar |
 | Validación del estado | Que un tercer integrante adjudique los 17 desacuerdos de la doble lectura (hoy los adjudicó uno de los dos evaluadores) |
 | Brecha de cierre | Incorporar estadísticas de escrituras para medir la diferencia entre precio publicado y de cierre |
